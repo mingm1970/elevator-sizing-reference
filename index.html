@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电梯井道净尺寸与载重选型速查表（家用/自建房/客梯/货梯/医用梯）</title>
+  <meta name="description" content="覆盖家用别墅电梯、农村自建房加装、商用客梯、工业载货电梯、医用病床电梯的井道净尺寸、底坑深度、顶层高度、载重与速度对照速查工具，依据 GB/T 21739、GB/T 7588 及 TSG T7001 整理。" />
+  <link rel="canonical" href="https://gxcbjd.cn/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "电梯井道净尺寸与载重选型速查工具",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "inLanguage": "zh-CN",
+    "description": "面向建筑设计、自建房业主及商用工程方的电梯井道净尺寸、底坑、顶层高度与载重速度参数速查参考。",
+    "author": {
+      "@type": "Organization",
+      "name": "广西淳博机电设备有限公司",
+      "url": "https://gxcbjd.cn"
+    },
+    "reviewedBy": {
+      "@type": "Organization",
+      "name": "广西弘通电梯科技有限公司（TS3345A38-2030 B级安装改造修理工程团队）"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "自建房预留家用电梯井道，最小需要多大净尺寸？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "常规曳引龙门架家用梯建议预留 1500×1500 mm 及以上净井道；若空间受限，螺杆式或紧凑型背包架最小可在 1100×1100 mm 左右落位，但需结合门型（手拉门/中分/旁开）及厂家土建图最终核定。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "商用货梯 2000kg、3000kg 与 5000kg 在土建井道和机房上有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2000kg 及以下常见速度 0.5m/s，可选无机房或小机房；3000kg 与 5000kg 重载货梯通常采用有机房大吨位主机，井道净宽需 3200–4000 mm，底坑深度普遍要求 1500–1800 mm，且对井道圈梁间距与导轨支架预埋件有严格承重要求。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "医用病床电梯的轿厢深度和开门净宽有什么硬性标准？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "标准 1600kg 医用病床梯轿厢净深一般不小于 2400 mm、净宽约 1400–1500 mm、开门净宽通常为 1100–1200 mm，确保标准医院病床连同输液架与医护人员可平稳进出；土建井道净尺寸常见为 2400×2900 mm 至 2600×3000 mm。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #182230;
+      --muted: #526071;
+      --line: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-soft: #eef5fc;
+      --ok: #146c43;
+      --warn: #8a5300;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meta-bar span {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .result-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #cfe0f5;
+      font-size: 14px;
+    }
+    .result-box strong { color: var(--accent); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 680px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #fbfdff; }
+    .note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #fffaf0;
+      border: 1px solid #f5deb3;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+    .faq-a {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    footer {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 8px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>电梯井道净尺寸与载重选型速查表（工程参考版）</h1>
+      <p class="lead">本页面整理家用别墅电梯、自建房加装电梯、商用客梯、工业载货电梯及医用病床电梯的常用土建井道净尺寸、底坑深度、顶层高度与载重速度区间，供建筑预留井道与前期方案比选使用。</p>
+      <div class="meta-bar">
+        <span>依据规范：GB/T 21739 / GB/T 7588 / TSG T7001</span>
+        <span>适用场景：家用 · 自建房 · 商用 · 货梯 · 医用梯</span>
+        <span>最近核验：2026-12-14</span>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">一、井道净尺寸快速匹配器</h2>
+      <div class="calc-grid">
+        <div>
+          <label for="scene">使用场景</label>
+          <select id="scene">
+            <option value="home">家用 / 别墅 / 自建房</option>
+            <option value="passenger">商用客梯（写字楼/酒店/民宿）</option>
+            <option value="freight">工业载货电梯（厂房/仓库）</option>
+            <option value="medical">医用病床梯 / 康养电梯</option>
+          </select>
+        </div>
+        <div>
+          <label for="width">可用井道净宽 W (mm)</label>
+          <input id="width" type="number" value="1600" min="900" max="5000" step="50" />
+        </div>
+        <div>
+          <label for="depth">可用井道净深 D (mm)</label>
+          <input id="depth" type="number" value="1600" min="900" max="5000" step="50" />
+        </div>
+        <div>
+          <label for="pit">可挖底坑深度 (mm)</label>
+          <input id="pit" type="number" value="350" min="0" max="2500" step="50" />
+        </div>
+      </div>
+      <button class="btn" id="runCalc" type="button">匹配参考方案</button>
+      <div class="result-box" id="calcResult">
+        输入井道净宽、净深与底坑条件，点击「匹配参考方案」即可查看推荐载重档位与驱动/土建要点。
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="home-heading">
+      <h2 id="home-heading">二、家用 / 别墅 / 自建房电梯井道尺寸对照表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>载重档位</th>
+              <th>常见核载人数</th>
+              <th>建议井道净尺寸 (宽×深 mm)</th>
+              <th>常见轿厢净尺寸 (mm)</th>
+              <th>底坑深度 (mm)</th>
+              <th>顶层高度 (mm)</th>
+              <th>典型驱动方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>250 kg</td>
+              <td>2–3 人</td>
+              <td>1200 × 1200 ～ 1350 × 1350</td>
+              <td>800 × 900 左右</td>
+              <td>50 ～ 250</td>
+              <td>2400 ～ 2600</td>
+              <td>螺杆式 / 紧凑背包曳引</td>
+            </tr>
+            <tr>
+              <td>320 kg</td>
+              <td>3–4 人</td>
+              <td>1450 × 1450 ～ 1550 × 1550</td>
+              <td>950 × 1100 左右</td>
+              <td>250 ～ 350</td>
+              <td>2600 ～ 2800</td>
+              <td>曳引龙门架 / 螺杆式</td>
+            </tr>
+            <tr>
+              <td>400 kg（主流）</td>
+              <td>4–5 人（可进标准轮椅）</td>
+              <td>1600 × 1600 ～ 1700 × 1700</td>
+              <td>1100 × 1250 左右</td>
+              <td>300 ～ 400</td>
+              <td>2700 ～ 3000</td>
+              <td>永磁同步曳引龙门架</td>
+            </tr>
+            <tr>
+              <td>400 kg（无井道外挂）</td>
+              <td>4–5 人</td>
+              <td>钢结构一体化井道 1600 × 1600 起</td>
+              <td>1050 × 1200 左右</td>
+              <td>150 ～ 350</td>
+              <td>2700 ～ 3000</td>
+              <td>铝合金/钢结构观光井道+曳引</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        注：GB/T 21739 规定家用电梯额定载重不大于 400 kg、额定速度不大于 0.4 m/s；若自建房用于商业民宿、公寓对外经营或超 400 kg，应按商用乘客电梯标准执行并依法办理特种设备开工告知与监督检验。
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="passenger-heading">
+      <h2 id="passenger-heading">三、商用乘客电梯与观光电梯选型速查表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>额定载重</th>
+              <th>核载人数</th>
+              <th>常用速度 (m/s)</th>
+              <th>推荐井道净尺寸 (宽×深 mm)</th>
+              <th>开门净宽 (mm)</th>
+              <th>底坑深度 (mm)</th>
+              <th>顶层高度 (mm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>630 kg</td>
+              <td>8 人</td>
+              <td>1.0 ～ 1.5</td>
+              <td>1800 × 1900</td>
+              <td>800</td>
+              <td>1400 ～ 1500</td>
+              <td>3900 ～ 4200</td>
+            </tr>
+            <tr>
+              <td>800 kg</td>
+              <td>10 人</td>
+              <td>1.0 ～ 1.75</td>
+              <td>2000 × 2100</td>
+              <td>800 ～ 900</td>
+              <td>1450 ～ 1600</td>
+              <td>4000 ～ 4300</td>
+            </tr>
+            <tr>
+              <td>1000 kg（主流）</td>
+              <td>13 人</td>
+              <td>1.0 ～ 2.0</td>
+              <td>2200 × 2200 ～ 2300 × 2300</td>
+              <td>900 ～ 1000</td>
+              <td>1500 ～ 1700</td>
+              <td>4200 ～ 4500</td>
+            </tr>
+            <tr>
+              <td>1250 kg</td>
+              <td>16 人</td>
+              <td>1.5 ～ 2.5</td>
+              <td>2400 × 2400</td>
+              <td>1000 ～ 1100</td>
+              <td>1600 ～ 1900</td>
+              <td>4300 ～ 4700</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="freight-heading">
+      <h2 id="freight-heading">四、工业载货电梯与医用病床电梯参数对照表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>梯型与载重</th>
+              <th>常用速度 (m/s)</th>
+              <th>参考井道净尺寸 (宽×深 mm)</th>
+              <th>参考轿厢尺寸 (宽×深 mm)</th>
+              <th>开门净宽 (mm)</th>
+              <th>底坑深度 (mm)</th>
+              <th>机房与土建要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>货梯 1000 kg</td>
+              <td>0.5</td>
+              <td>2200 × 2400</td>
+              <td>1500 × 1800</td>
+              <td>1200</td>
+              <td>1400 ～ 1500</td>
+              <td>可选无机房或有机房</td>
+            </tr>
+            <tr>
+              <td>货梯 2000 kg</td>
+              <td>0.5</td>
+              <td>2700 × 2900</td>
+              <td>1900 × 2300</td>
+              <td>1500 ～ 1600</td>
+              <td>1500 ～ 1600</td>
+              <td>叉车轻载进出需加强轿底与门槛</td>
+            </tr>
+            <tr>
+              <td>货梯 3000 kg</td>
+              <td>0.5</td>
+              <td>3100 × 3400</td>
+              <td>2200 × 2800</td>
+              <td>1800 ～ 2000</td>
+              <td>1600 ～ 1700</td>
+              <td>建议有机房；井道圈梁间距 ≤2000 mm</td>
+            </tr>
+            <tr>
+              <td>货梯 5000 kg</td>
+              <td>0.25 ～ 0.5</td>
+              <td>3800 × 4100</td>
+              <td>2800 × 3500</td>
+              <td>2400 ～ 2600</td>
+              <td>1700 ～ 1900</td>
+              <td>必须有机房；需复核顶板主机承重</td>
+            </tr>
+            <tr>
+              <td>医用梯 1600 kg</td>
+              <td>1.0 ～ 1.75</td>
+              <td>2400 × 2900 ～ 2600 × 3000</td>
+              <td>1400 × 2400 ～ 1500 × 2400</td>
+              <td>1100 ～ 1200</td>
+              <td>1500 ～ 1700</td>
+              <td>净深 ≥2400 mm 容病床；须配抗菌材质与无障碍扶手</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">五、土建预留高频问答（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">Q1：南方潮湿地区（如广西沿海/南宁）预留底坑要注意什么？</div>
+        <p class="faq-a">底坑必须做防水抗渗处理，井道四周预留钢筋混凝土圈梁；沿海高盐雾区域建议提高钢结构防腐等级并选用防潮电气防护方案。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q2：老旧小区或自建房没有预留土建井道还能装电梯吗？</div>
+        <p class="faq-a">可以。常见做法为室外加建钢结构或铝合金一体化观光井道，或在楼梯间中空/室内切楼板新建井道，施工前须由持证工程团队勘测承重结构与管线避让。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q3：为什么同载重不同品牌的井道尺寸会有 50–150 mm 偏差？</div>
+        <p class="faq-a">各品牌主机布置、对重位置（侧置/后置）、门机结构及导轨支架尺寸存在差异。本表为前期建筑预留参考区间，土建施工前务必以选定品牌的正式土建布置图为准。</p>
+      </div>
+    </section>
+
+    <footer>
+      工程参数核验与技术资料来源：<a href="https://gxcbjd.cn" target="_blank" rel="noopener">广西淳博机电设备有限公司（gxcbjd.cn）</a> · 协同审校：广西弘通电梯科技有限公司（《特种设备生产许可证》TS3345A38-2030，B级安装含修理）<br />
+      本工具仅作前期土建预留与方案选型参考，最终参数以厂家正式土建图纸及现行特种设备安全技术规范为准。
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('runCalc');
+      var out = document.getElementById('calcResult');
+      btn.addEventListener('click', function () {
+        var scene = document.getElementById('scene').value;
+        var w = parseInt(document.getElementById('width').value, 10) || 0;
+        var d = parseInt(document.getElementById('depth').value, 10) || 0;
+        var pit = parseInt(document.getElementById('pit').value, 10) || 0;
+        var msg = '';
+
+        if (scene === 'home') {
+          if (w >= 1600 && d >= 1600) {
+            msg = '<strong>推荐：400kg 永磁同步曳引龙门架家用梯</strong>（可轻松容纳 4–5 人及标准轮椅）。' +
+              (pit < 300 ? '当前底坑 ' + pit + 'mm 偏浅，需做浅底坑方案或台面起坡，建议优先复核底坑能否下挖至 300–350mm。' : '当前底坑 ' + pit + 'mm 满足常规曳引梯安装条件。');
+          } else if (w >= 1400 && d >= 1400) {
+            msg = '<strong>推荐：320kg 曳引龙门架或螺杆家用梯</strong>（核载 3–4 人）。' +
+              (pit < 250 ? '底坑 ' + pit + 'mm 较浅，优先考虑螺杆式或浅底坑曳引方案。' : '底坑条件良好，常规曳引方案性价比更高。');
+          } else if (w >= 1100 && d >= 1100) {
+            msg = '<strong>推荐：250kg 紧凑型螺杆梯或小型背包曳引梯</strong>（核载 2–3 人）。空间紧凑，建议采用手拉门或自动折叠门以最大化轿厢净宽。';
+          } else {
+            msg = '<strong>提示：井道净尺寸小于 1100×1100mm</strong>，常规轿厢梯落位困难，建议核查是否可扩孔或改用座椅电梯方案。';
+          }
+        } else if (scene === 'passenger') {
+          if (w >= 2200 && d >= 2200) {
+            msg = '<strong>推荐：1000kg–1250kg 商用乘客电梯（13–16 人）</strong>，常用速度 1.0–2.0 m/s。' +
+              (pit < 1500 ? '注意：商用客梯底坑通常要求 ≥1500mm，当前 ' + pit + 'mm 需与厂家确认浅底坑或结构下挖。' : '底坑条件基本达标。');
+          } else if (w >= 1800 && d >= 1900) {
+            msg = '<strong>推荐：630kg–800kg 商用客梯/民宿观光梯（8–10 人）</strong>，常用速度 1.0–1.5 m/s。底坑建议 ≥1450mm。';
+          } else {
+            msg = '<strong>提示：尺寸偏小（小于 1800×1900mm）</strong>，难以满足标准商用客梯井道要求，建议按土建扩井或复核项目使用性质。';
+          }
+        } else if (scene === 'freight') {
+          if (w >= 3800 && d >= 4100) {
+            msg = '<strong>推荐：5000kg 重载工业货梯</strong>（建议有机房，速度 0.25–0.5 m/s，底坑 ≥1700mm，需复核井道圈梁与顶板承重）。';
+          } else if (w >= 3100 && d >= 3400) {
+            msg = '<strong>推荐：3000kg 工业载货电梯</strong>（建议有机房，开门净宽 1800–2000mm，底坑 ≥1600mm）。';
+          } else if (w >= 2700 && d >= 2900) {
+            msg = '<strong>推荐：2000kg 载货电梯</strong>（开门净宽 1500–1600mm，若叉车进出须提前明确动载荷加固轿底）。';
+          } else if (w >= 2200 && d >= 2400) {
+            msg = '<strong>推荐：1000kg 轻型货梯</strong>（可选无机房或有机房，底坑 ≥1400mm）。';
+          } else {
+            msg = '<strong>提示：井道尺寸小于 2200×2400mm</strong>，低于常规 1 吨工业货梯土建区间，建议核对货物托盘尺寸后调整井道。';
+          }
+        } else {
+          if (w >= 2400 && d >= 2900) {
+            msg = '<strong>推荐：1600kg 标准医用病床电梯</strong>（轿厢净深 ≥2400mm，开门净宽 1100–1200mm，可平稳进出标准医院病床及输液架，底坑建议 ≥1500mm）。';
+          } else {
+            msg = '<strong>提示：医用病床梯通常要求井道净深 ≥2900mm、净宽 ≥2400mm</strong>，当前 ' + w + '×' + d + 'mm 无法容纳标准病床，仅可作为康养无障碍客梯参考。';
+          }
+        }
+        out.innerHTML = msg;
+      });
+    })();
+  </script>
+</body>
+</html>
